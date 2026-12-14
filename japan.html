@@ -1,0 +1,109 @@
+---
+layout: default
+permalink: /japan/
+title: Japan Video Map — Dan Bough
+description: Explore Japan prefecture by prefecture and town by town, then open YouTube videos filmed there from different points of view.
+body_class: japan-map
+---
+
+<header class="site-header">
+    <div class="site-header__inner">
+        <a href="/" class="site-header__brand">
+            <img src="/assets/img/favicon.svg" alt="" width="28" height="28" class="site-header__logo" />
+            <span class="site-header__name">Dan Bough</span>
+        </a>
+        <nav class="site-nav">
+            <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-panel">
+                <span class="nav-toggle__bar"></span>
+                <span class="nav-toggle__bar"></span>
+                <span class="nav-toggle__bar"></span>
+            </button>
+            <div class="site-nav__panel" id="nav-panel">
+                <a href="/#consulting">Consulting</a>
+                <a href="/#coaching">Coaching</a>
+                <a href="/#projects">Software</a>
+                <a href="/#contact" class="btn btn--cta">Talk to Dan</a>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<main class="jm" id="jm">
+    <div class="jm__inner">
+        <div class="jm__top">
+            <div>
+                <span class="section-label">Side project</span>
+                <h1 class="jm__title">Japan Video Map</h1>
+            </div>
+            <nav class="jm-crumbs" aria-label="Where you are">
+                <a href="#/" class="jm-chip" data-crumb="japan">Japan</a>
+                <span class="jm-crumbs__sep" data-crumb-sep="pref" hidden aria-hidden="true">›</span>
+                <a href="#/" class="jm-chip" data-crumb="pref" hidden></a>
+                <span class="jm-crumbs__sep" data-crumb-sep="muni" hidden aria-hidden="true">›</span>
+                <span class="jm-chip jm-chip--current" data-crumb="muni" hidden aria-current="page"></span>
+            </nav>
+        </div>
+
+        <div class="jm__main">
+            <section class="jm-map" aria-label="Map">
+                <div class="jm-map__overlay">
+                    <div class="jm-hover" id="jm-hover" hidden></div>
+                    <a href="#/" class="jm-back" id="jm-back" hidden>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+                        <span id="jm-back-label">Back to Japan</span>
+                    </a>
+                </div>
+                <div class="jm-map__frame">
+                    <p class="jm-map__status" id="jm-status">Loading the map of Japan…</p>
+                    <svg class="jm-map__svg" id="jm-svg" viewBox="160 0 500 470" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map of Japan by prefecture">
+                        <g id="jm-prefs"></g>
+                        <g id="jm-inset"></g>
+                        <g id="jm-munis" transform="scale(0.01)"></g>
+                    </svg>
+                </div>
+                <p class="jm-map__hint" id="jm-hint">Click a prefecture to zoom in. Okinawa is in the inset box.</p>
+            </section>
+
+            <aside class="jm-panel" aria-live="polite">
+                <div id="jm-view-japan">
+                    <h2 class="jm-panel__title">Explore Japan through the people who film it</h2>
+                    <p class="jm-panel__lead">Choose a prefecture on the map, then a city or town. Each place opens YouTube videos from a different point of view: people who live there, first-time visitors, cooks, historians.</p>
+                    <div class="jm-regions" id="jm-regions"></div>
+                </div>
+
+                <div id="jm-view-place" hidden>
+                    <span class="section-label" id="jm-eyebrow"></span>
+                    <div class="jm-place__head">
+                        <h2 class="jm-panel__title jm-panel__title--place" id="jm-place-name"></h2>
+                        <span class="jm-place__ja" id="jm-place-ja" lang="ja"></span>
+                    </div>
+                    <dl class="jm-facts" id="jm-facts"></dl>
+
+                    <h3 class="jm-panel__sub">Watch <span id="jm-place-name-2"></span> through…</h3>
+                    <ul class="jm-lenses" id="jm-lenses"></ul>
+                    <p class="jm-note">Each link opens a YouTube search in a new tab.</p>
+
+                    <div id="jm-muni-block" hidden>
+                        <h3 class="jm-panel__sub">Cities, towns and villages</h3>
+                        <label for="jm-filter" class="jm-label">Filter by name, or click a place on the map</label>
+                        <input id="jm-filter" class="jm-input" type="search" placeholder="e.g. Takayama" autocomplete="off" />
+                        <ul class="jm-list" id="jm-list"></ul>
+                        <p class="jm-list__more" id="jm-more" hidden></p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <p class="jm-credit">Boundaries and population figures: Geospatial Information Authority of Japan, Global Map Japan (2016), via the <a href="https://github.com/biskwikman/jpn-atlas" target="_blank" rel="noopener">jpn-atlas</a> package. Population counts come from that dataset and may be out of date. Videos belong to their creators on YouTube.</p>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="site-footer__links">
+        <a href="https://www.linkedin.com/in/dan-bough" title="LinkedIn" target="_blank" rel="noopener"><i class="icon-linkedin"></i></a>
+    </div>
+    <small>&copy; {{ 'now' | date: "%Y" }} Dan Bough</small>
+</footer>
+
+<link rel="stylesheet" href="/assets/css/japan-map.css?v={{ site.time | date: '%s' }}" />
+<script src="/assets/js/japan-map.js?v={{ site.time | date: '%s' }}" defer></script>
