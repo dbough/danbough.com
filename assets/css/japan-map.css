@@ -273,8 +273,10 @@ a.jm-chip:hover { border-color: var(--accent); color: var(--accent-dark); }
     .jm-lens__desc { display: none; }
 }
 
+html:has(body.japan-map) { scroll-padding-top: 1.5rem; }
+
 /* On wide screens, keep the map in view while the panel scrolls. */
 @media (min-width: 960px) {
-    .jm-map { position: sticky; top: 5.5rem; }
-    .jm-map__svg { height: min(680px, calc(100vh - 11rem)); }
+    .jm-map { position: sticky; top: 1.5rem; }
+    .jm-map__svg { height: min(680px, calc(100vh - 7rem)); }
 }
