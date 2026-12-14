@@ -1,4 +1,4 @@
-/* Japan Video Map (/japan-map/).
+/* Japan Video Map (/japan/).
    Routes live in the hash so every place has a shareable link:
      #/               all of Japan
      #/gifu           a prefecture
